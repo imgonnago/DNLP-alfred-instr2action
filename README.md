@@ -66,3 +66,21 @@ sentence : Carry the remote to the floor lamp that is to the left of the bright 
 tokens : ['carry', 'the', 'remote', 'to', 'the', 'floor', 'lamp', 'that', 'is', 'to', 'the', 'left', 'of', 'the', 'bright', 'red', 'chair']
 ID : [134, 3, 118, 4, 3, 126, 64, 46, 55, 4, 3, 10, 7, 3, 1, 162, 76]
 ```
+
+#### OOV Rate
+
+```
+Valid(original: valid_seen)
+==================================================
+[words oov] : 0.10%, [sequence with oov] : 0.95%
+==================================================
+[actions oov] : 0.00%, [samples with oov] : 0.00%
+```
+
+```
+test(original: valid_unseen)
+==================================================
+[words oov] : 0.08%, [sequence with oov] : 0.87%
+==================================================
+[actions oov] : 0.59%, [samples with oov] : 3.68%
+```
