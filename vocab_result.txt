@@ -1,0 +1,72 @@
+train 21004
+
+
+[added word special token!]
+words vocab 생성 완료: /home/whdydwo0431/nlp/data/vocab/vocab_words.json
+
+
+[word vocab head 10]
+the 312668
+to 89689
+turn 69154
+and 61370
+of 48703
+on 45161
+right 42705
+left 41426
+up 30108
+walk 29858
+
+
+[word vocab tail 10]
+turquoise 3
+v 3
+walls 3
+ware 3
+weight 3
+widths 3
+wineglass 3
+wise 3
+within 3
+wok 3
+
+
+[added action special token!]
+actoins vocab 생성 완료: /home/whdydwo0431/nlp/data/vocab/vocab_actions.json
+
+
+[action vocab head 10]
+GotoLocation_countertop 10069
+GotoLocation_diningtable 6481
+GotoLocation_sinkbasin 5840
+GotoLocation_fridge 5485
+GotoLocation_microwave 4583
+GotoLocation_sidetable 3076
+GotoLocation_cabinet 2613
+GotoLocation_garbagecan 2244
+PickupObject_butterknife 2035
+GotoLocation_shelf 1985
+
+
+[action vocab tail 10]
+PutObject_watch_diningtable 6
+PutObject_winebottle_shelf 6
+GotoLocation_fork 5
+CoolObject_ 3
+GotoLocation_alarmclock 3
+GotoLocation_pencil 3
+GotoLocation_spatula 3
+HeatObject_knife 3
+PutObject_egg_pan 3
+PutObject_wateringcan_cabinet 3
+[words vocab]
+
+words vocab
+[min_freq] : 3 
+[special] : ['<pad>', '<unk>', '<sep>'] 
+[size] : 1222 
+
+actoin vocab
+[min_freq] : 1 
+[special] : ['<pad>', '<unk>', '<bos>', '<eos>'] 
+[size] : 606
