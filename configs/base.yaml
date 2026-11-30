@@ -20,3 +20,15 @@ tokens:
 
 hmm:
   k_candidates: [0.001, 0.01, 0.1, 1.0]
+
+transformer:
+  n_words:
+  n_actions:
+  ffn_dim:
+  dropout:
+  chink_size:
+  num_layer:
+  max_srcc_len:
+  max_tgt_len:
+  atten_dim:
+  num_head:
