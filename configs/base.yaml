@@ -22,13 +22,13 @@ hmm:
   k_candidates: [0.001, 0.01, 0.1, 1.0]
 
 transformer:
-  n_words:
-  n_actions:
-  ffn_dim:
-  dropout:
-  chink_size:
-  num_layer:
-  max_srcc_len:
-  max_tgt_len:
-  atten_dim:
-  num_head:
+  n_words: 1222
+  n_actions: 606
+  ffn_dim: 1024
+  dropout: 0.1
+  chunk_size: 1
+  num_layers: 6
+  max_src_len: 512
+  max_tgt_len: 512
+  atten_dim: 256
+  num_head: 4
