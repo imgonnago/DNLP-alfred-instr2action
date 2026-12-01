@@ -3,3 +3,4 @@ data/processed
 traj_data.py
 .vscode
 __pycache__
+max_tokens.py
