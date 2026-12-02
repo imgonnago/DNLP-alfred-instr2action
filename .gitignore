@@ -5,5 +5,5 @@ traj_data.py
 __pycache__
 max_tokens.py
 outputs/hmm/hmm.npz
-outputs/transformer/transformer_k1.pt
 outputs/transformer/transformer_k4.pt
+outputs/transformer/transformer_k1.pt

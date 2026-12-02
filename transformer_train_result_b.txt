@@ -1,0 +1,43 @@
+train 21004
+valid 820
+test 815
+[epoch 0] loss 3.1540  valid {'step_acc': 0.403411131059246, 'seq_exact': 0.08902439024390243, 'oov_sent_acc': 0.41509433962264153, 'oov_sent_n': 53}
+[epoch 1] loss 1.3042  valid {'step_acc': 0.6271095152603232, 'seq_exact': 0.2914634146341463, 'oov_sent_acc': 0.5283018867924528, 'oov_sent_n': 53}
+[epoch 2] loss 0.7479  valid {'step_acc': 0.6682226211849193, 'seq_exact': 0.36341463414634145, 'oov_sent_acc': 0.5283018867924528, 'oov_sent_n': 53}
+[epoch 3] loss 0.5278  valid {'step_acc': 0.6942549371633753, 'seq_exact': 0.4304878048780488, 'oov_sent_acc': 0.5849056603773585, 'oov_sent_n': 53}
+[epoch 4] loss 0.4112  valid {'step_acc': 0.717773788150808, 'seq_exact': 0.45, 'oov_sent_acc': 0.5849056603773585, 'oov_sent_n': 53}
+[epoch 5] loss 0.3369  valid {'step_acc': 0.7348294434470377, 'seq_exact': 0.4768292682926829, 'oov_sent_acc': 0.6415094339622641, 'oov_sent_n': 53}
+[epoch 6] loss 0.2917  valid {'step_acc': 0.7526032315978456, 'seq_exact': 0.5109756097560976, 'oov_sent_acc': 0.6415094339622641, 'oov_sent_n': 53}
+[epoch 7] loss 0.2525  valid {'step_acc': 0.7725314183123878, 'seq_exact': 0.5390243902439025, 'oov_sent_acc': 0.6415094339622641, 'oov_sent_n': 53}
+[epoch 8] loss 0.2247  valid {'step_acc': 0.7707360861759426, 'seq_exact': 0.5390243902439025, 'oov_sent_acc': 0.660377358490566, 'oov_sent_n': 53}
+[epoch 9] loss 0.2034  valid {'step_acc': 0.774685816876122, 'seq_exact': 0.5439024390243903, 'oov_sent_acc': 0.660377358490566, 'oov_sent_n': 53}
+[epoch 10] loss 0.1849  valid {'step_acc': 0.7768402154398564, 'seq_exact': 0.55, 'oov_sent_acc': 0.7547169811320755, 'oov_sent_n': 53}
+[epoch 11] loss 0.1693  valid {'step_acc': 0.7974865350089767, 'seq_exact': 0.5634146341463414, 'oov_sent_acc': 0.6981132075471698, 'oov_sent_n': 53}
+[epoch 12] loss 0.1552  valid {'step_acc': 0.7842010771992819, 'seq_exact': 0.5548780487804879, 'oov_sent_acc': 0.7169811320754716, 'oov_sent_n': 53}
+[epoch 13] loss 0.1440  valid {'step_acc': 0.7885098743267505, 'seq_exact': 0.5451219512195122, 'oov_sent_acc': 0.6792452830188679, 'oov_sent_n': 53}
+[epoch 14] loss 0.1345  valid {'step_acc': 0.8053859964093357, 'seq_exact': 0.5621951219512196, 'oov_sent_acc': 0.6415094339622641, 'oov_sent_n': 53}
+[epoch 15] loss 0.1254  valid {'step_acc': 0.8193895870736086, 'seq_exact': 0.5817073170731707, 'oov_sent_acc': 0.6981132075471698, 'oov_sent_n': 53}
+[epoch 16] loss 0.1186  valid {'step_acc': 0.8084380610412927, 'seq_exact': 0.5658536585365853, 'oov_sent_acc': 0.6415094339622641, 'oov_sent_n': 53}
+[epoch 17] loss 0.1078  valid {'step_acc': 0.8226211849192101, 'seq_exact': 0.5865853658536585, 'oov_sent_acc': 0.7547169811320755, 'oov_sent_n': 53}
+[epoch 18] loss 0.1033  valid {'step_acc': 0.8202872531418313, 'seq_exact': 0.5756097560975609, 'oov_sent_acc': 0.7169811320754716, 'oov_sent_n': 53}
+[epoch 19] loss 0.0947  valid {'step_acc': 0.8251346499102334, 'seq_exact': 0.5817073170731707, 'oov_sent_acc': 0.7169811320754716, 'oov_sent_n': 53}
+[epoch 20] loss 0.0904  valid {'step_acc': 0.8287253141831239, 'seq_exact': 0.5963414634146341, 'oov_sent_acc': 0.7358490566037735, 'oov_sent_n': 53}
+[epoch 21] loss 0.0846  valid {'step_acc': 0.8263913824057451, 'seq_exact': 0.573170731707317, 'oov_sent_acc': 0.6981132075471698, 'oov_sent_n': 53}
+[epoch 22] loss 0.0784  valid {'step_acc': 0.8152603231597846, 'seq_exact': 0.573170731707317, 'oov_sent_acc': 0.6981132075471698, 'oov_sent_n': 53}
+[epoch 23] loss 0.0753  valid {'step_acc': 0.8213644524236984, 'seq_exact': 0.5780487804878048, 'oov_sent_acc': 0.6981132075471698, 'oov_sent_n': 53}
+[epoch 24] loss 0.0701  valid {'step_acc': 0.8292639138240574, 'seq_exact': 0.5890243902439024, 'oov_sent_acc': 0.6792452830188679, 'oov_sent_n': 53}
+[epoch 25] loss 0.0668  valid {'step_acc': 0.8215439856373429, 'seq_exact': 0.5926829268292683, 'oov_sent_acc': 0.660377358490566, 'oov_sent_n': 53}
+[epoch 26] loss 0.0610  valid {'step_acc': 0.8249551166965888, 'seq_exact': 0.5878048780487805, 'oov_sent_acc': 0.6792452830188679, 'oov_sent_n': 53}
+[epoch 27] loss 0.0590  valid {'step_acc': 0.8140035906642729, 'seq_exact': 0.5707317073170731, 'oov_sent_acc': 0.6981132075471698, 'oov_sent_n': 53}
+[epoch 28] loss 0.0555  valid {'step_acc': 0.8150807899461401, 'seq_exact': 0.5878048780487805, 'oov_sent_acc': 0.6981132075471698, 'oov_sent_n': 53}
+[epoch 29] loss 0.0531  valid {'step_acc': 0.8193895870736086, 'seq_exact': 0.5780487804878048, 'oov_sent_acc': 0.6981132075471698, 'oov_sent_n': 53}
+[epoch 30] loss 0.0490  valid {'step_acc': 0.8262118491921006, 'seq_exact': 0.5878048780487805, 'oov_sent_acc': 0.7358490566037735, 'oov_sent_n': 53}
+[epoch 31] loss 0.0466  valid {'step_acc': 0.826032315978456, 'seq_exact': 0.5829268292682926, 'oov_sent_acc': 0.7169811320754716, 'oov_sent_n': 53}
+[epoch 32] loss 0.0444  valid {'step_acc': 0.8217235188509874, 'seq_exact': 0.5841463414634146, 'oov_sent_acc': 0.660377358490566, 'oov_sent_n': 53}
+[epoch 33] loss 0.0437  valid {'step_acc': 0.8262118491921006, 'seq_exact': 0.5939024390243902, 'oov_sent_acc': 0.6792452830188679, 'oov_sent_n': 53}
+[epoch 34] loss 0.0411  valid {'step_acc': 0.8154398563734291, 'seq_exact': 0.5780487804878048, 'oov_sent_acc': 0.6981132075471698, 'oov_sent_n': 53}
+[epoch 35] loss 0.0379  valid {'step_acc': 0.8274685816876122, 'seq_exact': 0.5853658536585366, 'oov_sent_acc': 0.6792452830188679, 'oov_sent_n': 53}
+[epoch 36] loss 0.0365  valid {'step_acc': 0.8195691202872532, 'seq_exact': 0.5914634146341463, 'oov_sent_acc': 0.660377358490566, 'oov_sent_n': 53}
+[epoch 37] loss 0.0365  valid {'step_acc': 0.8210053859964094, 'seq_exact': 0.5914634146341463, 'oov_sent_acc': 0.660377358490566, 'oov_sent_n': 53}
+[epoch 38] loss 0.0334  valid {'step_acc': 0.8208258527827648, 'seq_exact': 0.5841463414634146, 'oov_sent_acc': 0.6792452830188679, 'oov_sent_n': 53}
+[epoch 39] loss 0.0328  valid {'step_acc': 0.8211849192100539, 'seq_exact': 0.5829268292682926, 'oov_sent_acc': 0.6415094339622641, 'oov_sent_n': 53}
