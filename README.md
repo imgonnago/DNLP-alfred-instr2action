@@ -108,14 +108,12 @@ python -m src.train --model transformer --chunk_size 4 --epochs 40 --epochs 0.00
 저장된 체크포인트를 불러와 test 전체를 평가하고, 오류 분석용 예측을 저장.
 
 ```
-python -m src.predict --model hmm --ckpt outputs/hmm/hmm.npz \
-    --split test --save_preds outputs/hmm/test_preds.jsonl
+python -m src.predict --model hmm --ckpt outputs/hmm/hmm.npz --split test \
+    --save_preds outputs/hmm/test_preds.jsonl --save_metrics outputs/hmm/test_metrics.json
 
-python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k1.pt \
-    --split test --save_preds outputs/transformer/test_preds_k1.jsonl
+python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k1.pt --split test \ --save_preds outputs/transformer/test_preds_k1.jsonl --save_metrics outputs/transformer/test_metrics_k1.json
 
-python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k4.pt \
-    --split test --save_preds outputs/transformer/test_preds_k4.jsonl
+python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k4.pt --split test \ --save_preds outputs/transformer/test_preds_k4.jsonl --save_metrics outputs/transformer/test_metrics_k4.json
 ```
  - 출력 지표: 행동 정확도(step accuracy), 시퀀스 완전일치(sequence exact match), 미등록어 포함 문장 정확도
 
@@ -138,8 +136,9 @@ python -m src.predict --model transformer --ckpt outputs/transformer/transformer
 
 학습된 모델 체크포인트는 올리지 않음. 위 1~3단계로 재학습하면 `base.yaml`의 `seed`42로 같은 설정 재현 가능.
 
----
-#### Example
+## 어휘 결과
+
+### Example
 
 ```
 # 1
@@ -162,7 +161,7 @@ tokens : ['carry', 'the', 'remote', 'to', 'the', 'floor', 'lamp', 'that', 'is', 
 ID : [134, 3, 118, 4, 3, 126, 64, 46, 55, 4, 3, 10, 7, 3, 1, 162, 76]
 ```
 
-#### OOV Rate
+### OOV Rate
 
 ```
 Valid(original: valid_seen)
@@ -179,4 +178,26 @@ test(original: valid_unseen)
 ==================================================
 [actions oov] : 0.59%, [samples with oov] : 3.68%
 ```
+## 평가 결과
+**A(HMM), B(Transformer[chunk_size=1]), C(Transformer[chunk_size=4])**
 
+B와 C는 청크 길이 외 모든 설정이 같음.
+
+### 1. 학습 loss 그래프
+
+![figure1](https://github.com/user-attachments/assets/060b5e48-7328-48c1-bd39-1329dab144bf)
+
+> B, C 모델 모두 안정하게 수렴함. valid acc는 C가 더 높았고, 두 모델 모두 A보다 높은 valid acc를 보임.
+> A는 상태 행렬과 방출 행렬, 상태 전이 행렬의 lookup table을 사용하므로, train 상태가 곧 valid 상태와 같음.
+
+
+### 2. A, B, C 간 Test result 비교
+![figure2](https://github.com/user-attachments/assets/c20554b6-e205-4220-bf6b-00161e5839a3)
+- 행동 정확도 = (전체 샘플에서 맞힌 단계 수의 합) / (전체 단계 수의 합)
+- 시퀀스 완전일치 = (모든 단계를 맞힌 샘플 수) / (전체 샘플 수)
+-OOV 문장 정확도 = (미등록어가 들어간 문장 중 행동을 맞힌 문장 수) / (미등록어가 들어간 문장 수)
+- 행동 정확도, 시퀀스 완전 일치율, OOV 문장 정확도(n=44)
+
+> 행동 정확도는 A < B, C 간의 차이가 확실함. 행동 정확도는 약 5%p 향상. 문장 약 260개 정도의 차이 
+> 시퀀스 완전 일치율은 A 34.9% -> B,B 59.8%로 약 25%p 향상.
+> B와 C의 차이가 거의 없음. 행동 정확도 차이는 0.36%p, 문장 약 18개 차이. 시퀀스 일치율은 완전히 같음. OOV 문장 정확도 차이 59.1% - 65.9%는 n=44에서 문장 3개 차이로 신뢰구간 +-14%p 정도라서 의미 있는 차이라고 할 수 없음.  
