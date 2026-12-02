@@ -1,7 +1,7 @@
 import json
 import yaml
 import numpy as np
-from src.make_vocab import load_vocab, load_data, encode, decode, tokenize
+from src.vocab.make_vocab import load_vocab, load_data, encode, decode, tokenize
 from src.utils import load_config
 
 class HMM():
@@ -29,12 +29,6 @@ class HMM():
         mask[excluded] = False
         # where은 Ture인 인덱스 반환 
         self.obs_cols = np.where(mask)[0]
-
-    # 데이터에서 액션과 문장을 인코딩하여 토큰 ID로 반환
-    def prepare(self, line):
-        actions = encode(line["actions"], self.actions_stoi)
-        steps = [encode(tokenize(s), self.words_stoi) for s in line["steps"]]
-        return actions, steps
 
     def count(self, data):
         # 초기 상태 확률 영벡터
