@@ -14,7 +14,7 @@ def load_model(name, ckpt):
         device = "cuda" if torch.cuda.is_available() else "cpu"
         return transformer.load(ckpt).to(device)
 
-def run_evaluation(model, name, split, save_path):
+def run_evaluation(model, name, split, save_path, metrics_path=None):
     raw = load_data(split)
     data = to_ids(raw, model.words_stoi, model.actions_stoi)
     unk = model.words_stoi["<unk>"]
@@ -32,6 +32,9 @@ def run_evaluation(model, name, split, save_path):
     if save_path:
         save_predictions(save_path, raw, predictions, model.actions_itos)
         print(f"saved: {save_path}")
+    if metrics_path:
+        with open(metrics_path, "w", encoding="utf-8") as f:
+            json.dump(metrics, f, indent=2)
 
 def run_inputs(model, path):
     with open(path, encoding="utf-8") as f:
@@ -47,11 +50,12 @@ def main():
     parser.add_argument("--split", choices=["train", "valid", "test"], help="Dataset split to evaluate on")
     parser.add_argument("--input", help="Path to input JSON file for predictions")
     parser.add_argument("--save_preds", help="예측 결과 저장 경로 (jsonl)")
+    parser.add_argument("--save_metrics", help="test 지표 저장 경로 (json)")
     args = parser.parse_args()
 
     model = load_model(args.model, args.ckpt)
     if args.split:
-        run_evaluation(model, args.model, args.split, args.save_preds)
+        run_evaluation(model, args.model, args.split, args.save_preds, args.save_metrics)
     if args.input:
         run_inputs(model, args.input)
 

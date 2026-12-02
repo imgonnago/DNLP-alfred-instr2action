@@ -56,15 +56,15 @@ def train_hmm():
             "best_valid": results[best_k]})
 
 
-def train_transformer(chunk_size, epochs):
+def train_transformer(chunk_size, epochs, lr):
     cfg = load_config()
     out_dir = resolve("outputs/transformer")
     out_dir.mkdir(parents = True, exist_ok = True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     set_seed(cfg["seed"])
 
-    model = transformer(chunk_size, epochs).to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=cfg["transformer"]["lr"])
+    model = transformer(chunk_size, epochs, lr).to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=model.lr)
     sep = model.words_stoi["<sep>"]
     bos = model.actions_stoi["<bos>"]
     eos = model.actions_stoi["<eos>"]
@@ -75,11 +75,11 @@ def train_transformer(chunk_size, epochs):
     train_loader = DataLoader(train_ds, batch_size, shuffle=True, collate_fn=collate)
     unk = model.words_stoi["<unk>"]
     best_acc, history = -1.0, []
-
+    losses = []
+    
     for epoch in range(model.epochs):
         model.train()
         total_loss = 0.0
-        losses = []
         pbar = tqdm(train_loader, desc=f"epoch {epoch}")
         for src, tgt_in, tgt_out in pbar:
             src, tgt_in, tgt_out = src.to(device), tgt_in.to(device), tgt_out.to(device)
@@ -104,25 +104,28 @@ def train_transformer(chunk_size, epochs):
             best_acc = metrics["step_acc"]
             torch.save({"state_dict": model.state_dict(),
                         "chunk_size": model.chunk_size,
-                        "epoch": epoch},
+                        "epoch": epoch,
+                        "lr": model.lr},
                        out_dir / f"transformer_k{model.chunk_size}.pt")
 
-    save_result(out_dir / f"transformer_k{model.chunk_size}_valid.json", {"history": history, "step_losses": losses})
+    save_result(out_dir / f"transformer_k{model.chunk_size}_valid.json", {"lr":model.lr, "history": history, "step_losses": losses})
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True, choices=["hmm", "transformer"])
     parser.add_argument("--epochs", type=int, default=None, help="epochs 기본값: 100")
     parser.add_argument("--chunk_size", type=int, default=None, help="chunk size(B: 1, C: k). 기본값: base.yaml 값")
+    parser.add_argument("--lr", type=float, default=None, help="learning rate. Default: 0.0001")
     args = parser.parse_args()
 
     model = args.model
     chunk_size = args.chunk_size
     epoch = args.epochs
+    lr = args.lr
     if model == "hmm":
         train_hmm()
     elif model == "transformer":
-        train_transformer(chunk_size, epoch)
+        train_transformer(chunk_size, epoch, lr)
 
 if __name__ == "__main__":
     main()

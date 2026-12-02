@@ -84,9 +84,12 @@ class DecoderBlock(nn.Module):
 
 
 class transformer(torch.nn.Module):
-    def __init__(self, chunk_size=None, epochs=None):
+    def __init__(self, chunk_size=None, epochs=None, lr=None):
         super().__init__()
         cfg = load_config()["transformer"]
+        self.chunk_size = chunk_size if chunk_size is not None else cfg["chunk_size"]
+        self.epochs = epochs if epochs is not None else cfg["epochs"]
+        self.lr = lr if lr is not None else cfg["lr"]
         self.n_words = cfg["n_words"]
         self.n_actions = cfg["n_actions"]
         self.ffn_dim = cfg["ffn_dim"]
@@ -94,14 +97,10 @@ class transformer(torch.nn.Module):
         self.num_layers = cfg["num_layers"]
         self.max_src_len = cfg["max_src_len"]
         self.max_tgt_len = cfg["max_tgt_len"]
-        self.chunk_size = chunk_size if chunk_size is not None else cfg["chunk_size"]
-        self.epochs = epochs if epochs is not None else cfg["epochs"]
         self.atten_dim = cfg["atten_dim"]
         self.num_head = cfg["num_head"]
-
         self.words_itos, self.words_stoi = load_vocab("words")
         self.actions_itos, self.actions_stoi = load_vocab("actions")
-
         self.drop = nn.Dropout(self.dropout)
         # Embedding 
         self.word_Embedding = nn.Embedding(self.n_words, self.atten_dim, padding_idx=0)
