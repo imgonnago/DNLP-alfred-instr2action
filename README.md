@@ -3,47 +3,142 @@
 
 ※실제 로봇이나 시뮬레이터를 사용하지 않고, 고수준 계획만 offline으로 평가하여 **로봇 행동 계획** 생성
 
-## Dataset
+## 설치
+
+### 1. 환경
+
+- Python 3,10
+- 테스트 환경: RTX 4070 Super 12GB (Ubuntu / WSL), CPU에서도 실행 가능
+
+```
+git clone https://github.com/imgonnago/DNLP-alfred-instr2action.git
+cd DNLP-alfred-instr2action
+
+conda create -n nlp python=3.10 -y
+conda activate nlp
+pip install -r requirements.txt
+```
+
+> PyTorch는 사용하는 CUDA 버전에 맞게 설치하는 것을 권장함.
+(https://pytorch.org/get-started/locally/)
+
+---
+### 2. 데이터 다운로드
 **사용 데이터셋** : [ALFRAD](https://github.com/askforalfred/alfred/tree/master/data)(Lite 35MB):
 
-```
-$ cd $ALFRED_ROOT/data
-$ sh download_data.sh json
-```
-본 프로젝트에서는 **지시문**과 **행동 시퀀스**만 사용.
+> 본 프로젝트에서는 **지시문**과 **행동 시퀀스**만 사용.
 
-## Vocabulary
-vocab은 HMM의 모델 구성이 **상태 집합**과 **관측 집합**으로 나뉘어 있어, actions voacb, words vocab 두 가지로 구성함.
-> vocab_result.txt 파일 참고
+```
+# 7z 설치
+# 맥 brew install p7zip
+sudo apt install p7zip-full # 리눅스  
+mkdir -p data
+cd data
+wget https://ai2-vision-alfred.s3-us-west-2.amazonaws.com/json_2.1.0.7z
+# 압축 풀기
+7z x json_2.1.0.7z   
+# 압축 파일 삭제   
+rm json_2.1.0.7z      
+cd ..                       
+```
+결과 폴더 구조:
+```
+data/json_2.1.0/
+  train/
+  valid_seen/
+  valid_unseen/
+```
+만약 다른 경로를 사용한다면 `configs/base.yaml`의 `paths.raw_dir`에서 바꿀 수 있음.
 
-### 1. vocab 구성
- - **words vocab (vocab_words.json)**
+## 실행
+
+실행 명령은 저장소 루트에서 `python -m`형식으로 실행함. `python src/...py`처럼 파일 경로로 실행하면 `src` 모듈을 찾지 못함. 
+
+### 1. 데이터 전처리
+`traj_data.json`에서 단계 지시문과 고수준 행동을 추출한 뒤, 빈 문장 및 문장/행동 수 불일치/중복을 제거.
+```
+python -m src.data_processing
+```
+- 출력: `data/processed/{train,valid,test}.jsonl`, `data/processed/extract_report.json`
+- 분할: train = `train`, valid = `valid_seen`, test = `valid_unseen` (공식 분할 사용)
+
+---
+### 2. vocab 구축
+입력(지시문)과 출력(행동)은 서로 겹치지 않는 집합이므로 어휘를 분리하여 구성함. HMM에서 각각 **관측 집합(방출), 상태 집합(hidden)**이 되고, transformer에서는 인코더 입력 임베딩과 디코더 입력 및 출력층에 쓰임. 단어는 희귀어를 `<unk>`으로 쓰기 위해 **최소 빈도 3**, 행동은 train에 한번이라도 등장한 모든 행동을 유지 해야 하므로 **최소 빈도 1**로 설정.
+
+- **train : 21004**
+- **valid : 820**
+- **test : 815**
+- **words vocab (vocab_words.json)**
 
 |min_freq|special|size|
 |--------|--------|----|
 | 3 |`<pad>`, `<unk>`, `<sep>`| 1222|
 
- - **action vocab (vocab_actions.json)**
+- **action vocab (vocab_actions.json)**
 
 |min_freq|special|size|
 |--------|--------|----|
 | 1 |`<pad>`, `<unk>`, `<bos>`, `<eos>`| 606|
 
+> vocab_result.txt 파일 참고
 
-### 2. 전처리
-#### data split
-- **train : 21004**
-- **valid : 820**
-- **test : 815**
+---
+### 3. 학습
+train으로 학습 하고 valid로 설정을 변경. **test는 학습 단계에서 사용하지 않음.**
+```
+# A: HMM — train으로 카운트, valid로 스무딩 k 선택
+python -m src.train --model hmm
 
- - **토큰화**는 **word base tokenization**을 사용하여 단어 단위로 토큰화함.
+# B: Transformer (chunk_size = 1)
+python -m src.train --model transformer --chunk_size 1 --epochs 40 --epochs 0.0001 > transformer_train_result_b.txt
 
- - **최소 빈도**는 **word vocab**은 **3**, **action vocab**은 **1**로 설정함. action은 1번만 나와도 사용되는 토큰으로 인정해야 하기 때문에 oov 처리를 하는것이 맞지 않음.
+# C: Transformer (chunk_size = 4, 그 외 설정은 B와 동일)
+python -m src.train --model transformer --chunk_size 4 --epochs 40 --epochs 0.0001 > transformer_train_result_c.txt
+```
 
- - **어휘 크기**는 **word vocab : 1222, action vocab : 606** 구성되었음. 
+- HMM 출력: `outputs/hmm/hmm.npz`, `outputs/hmm/hmm_valid.json`(k별 valid 결과(1.0, 0.1, 0.01, 0.001), 선택한 k)
 
- - **UNK처리**는 train에서 빈도 3 미만인 단어를 word vocab에서 제외하였고, 인코딩 시 어휘에 없는 모든 토큰을 `<unk>`(ID 1)로 대체했다. HMM은 `<unk>`을 학습하여 P(`<unk>`|행동)을 추정할 수 있음. Transformer는 `<unk>` 임베딩을 학습하여 사용한다. action vocab에서는 최소 빈도 1로 train의 모든 행동을 포함하였고, train에 없는 행동이 정답일 경우 `<unk>`처리된다. 
+- Transformer 출력: `outputs/transformer/transformer_k{chunk_size}.pt` (valid 행동 정확도가 가장 높은 에폭), `outputs/transformer/transformer_k{chunk_size}_valid.json` (에폭별 loss와 valid 결과)
 
+- 하이퍼파라미터와 seed는 `configs/base.yaml/seed`, `configs/base.yaml/transformer`,`configs/base.yaml/hmm` 참고.
+
+---
+### 4. test 평가
+저장된 체크포인트를 불러와 test 전체를 평가하고, 오류 분석용 예측을 저장.
+
+```
+python -m src.predict --model hmm --ckpt outputs/hmm/hmm.npz \
+    --split test --save_preds outputs/hmm/test_preds.jsonl
+
+python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k1.pt \
+    --split test --save_preds outputs/transformer/test_preds_k1.jsonl
+
+python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k4.pt \
+    --split test --save_preds outputs/transformer/test_preds_k4.jsonl
+```
+ - 출력 지표: 행동 정확도(step accuracy), 시퀀스 완전일치(sequence exact match), 미등록어 포함 문장 정확도
+
+---
+### 5. 새 입력 예측
+`examples/new_inputs.jaon`에 샘플마다 문장 리스트를 추가. 문장 수만큼 행동을 예측.
+```
+# Example
+[
+  ["Walk to the fridge.", "Take out the apple.", "Go to the sink.", "Put the apple in the sink."]
+]
+```
+
+```
+# HMM
+python -m src.predict --model hmm --ckpt outputs/hmm/hmm.npz --input examples/new_inputs.json
+# Transformer
+python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k1.pt --input examples/new_inputs.json
+```
+
+학습된 모델 체크포인트는 올리지 않음. 위 1~3단계로 재학습하면 `base.yaml`의 `seed`42로 같은 설정 재현 가능.
+
+---
 #### Example
 
 ```
