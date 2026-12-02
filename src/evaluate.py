@@ -1,3 +1,22 @@
+import json
+
+from tqdm import tqdm
+
+def save_predictions(path, raw_data, pred_ids, actions_itos):
+    with open(path, "w", encoding="utf-8") as f:
+        for line, pred in zip(raw_data, pred_ids):
+            pred_str = [actions_itos[i] for i in pred]
+            rec = {
+                "task_id": line.get("task_id"),
+                "task_type": line.get("task_type"),
+                "steps": line["steps"],
+                "gold": line["actions"],
+                "pred": pred_str,
+                "n_wrong": sum(p != g for p, g in zip(pred_str, line["actions"])),
+            }
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
 def evaluate(predict_fn, data, unk_word_id):
     step_correct = 0
     step_total=0
@@ -6,7 +25,8 @@ def evaluate(predict_fn, data, unk_word_id):
     seq_correct = 0
     predictions = []
     # gold는 actoins, steps는 sentence
-    for gold, steps in data:
+    pbar = tqdm(data, desc="eval", leave=False)
+    for gold, steps in pbar:
         # sentence로 행동 예측 -> viterbi algorithm 사용
         pred = predict_fn(steps)
         predictions.append(pred)

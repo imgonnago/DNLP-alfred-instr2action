@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 from src.utils import load_config
-
+from src.vocab.make_vocab import load_vocab, load_data, to_ids, encode, decode, tokenize
 
 class EncoderBlock(nn.Module):
     """
@@ -84,7 +84,7 @@ class DecoderBlock(nn.Module):
 
 
 class transformer(torch.nn.Module):
-    def __init__(self, chunk_size=None):
+    def __init__(self, chunk_size=None, epochs=None):
         super().__init__()
         cfg = load_config()["transformer"]
         self.n_words = cfg["n_words"]
@@ -95,8 +95,12 @@ class transformer(torch.nn.Module):
         self.max_src_len = cfg["max_src_len"]
         self.max_tgt_len = cfg["max_tgt_len"]
         self.chunk_size = chunk_size if chunk_size is not None else cfg["chunk_size"]
+        self.epochs = epochs if epochs is not None else cfg["epochs"]
         self.atten_dim = cfg["atten_dim"]
         self.num_head = cfg["num_head"]
+
+        self.words_itos, self.words_stoi = load_vocab("words")
+        self.actions_itos, self.actions_stoi = load_vocab("actions")
 
         self.drop = nn.Dropout(self.dropout)
         # Embedding 
@@ -126,6 +130,37 @@ class transformer(torch.nn.Module):
                 for _ in range(self.num_layers)]
                 )
 
+    @torch.no_grad()
+    def predict_ids(self, steps):
+        self.eval()
+        device = next(self.parameters()).device
+        sep = self.words_stoi["<sep>"]
+        bos = self.actions_stoi["<bos>"]
+        n_special = len(load_config()["tokens"]["actions_special"])
+
+        src_ids = []
+        for sent in steps:
+            src_ids += sent + [sep]
+        src = torch.tensor([src_ids[:self.max_src_len]], device=device)
+
+        T = len(steps)
+        tgt = torch.tensor([[bos]], device=device)
+        out =[]
+        while len(out) < T:
+            #print(src.shape, tgt.shape)
+            #print("len(out):", len(out), "T:", T)
+            logits = self.forward(src, tgt)
+            last = logits[0,-1].clone()
+            last[:, :n_special] = float("-inf")
+            nxt  = last.argmax(dim=-1).tolist()[: T - len(out)]
+            out += nxt
+            tgt = torch.cat([tgt, torch.tensor([nxt], device=device)], dim=1)
+        return out
+
+    def predict(self, sentences):
+        steps = [encode(tokenize(s), self.words_stoi) for s in sentences]
+        ids = self.predict_ids(steps)
+        return decode(ids, self.actions_itos)
 
     def forward(self, src, tgt):
         B, Lt = tgt.shape
@@ -137,20 +172,33 @@ class transformer(torch.nn.Module):
         src_embedding = self.drop(self.word_Embedding(src) + self.word_Positional_Embedding(src_pos))
         tgt_embedding = self.drop(self.action_Embedding(tgt) + self.action_Positional_Embedding(tgt_pos))
 
+        x = src_embedding
         for layer in self.encoder:
-            x, enc_score1 = layer(src_embedding, src_pad)
+            x, enc_score1 = layer(x, src_pad)
+        enc_out = x
 
+        y = tgt_embedding
         for layer in self.decoder:
-            y, dec_score1, dec_score2 = layer(tgt_embedding, x, tgt_pad, src_pad)
+            y, dec_score1, dec_score2 = layer(y, enc_out, tgt_pad, src_pad)
 
         logits = self.fc_out(y).view(B, Lt, self.chunk_size, self.n_actions)
         return logits
-    
 
-model = transformer()
-src = torch.randint(1, 1222, (2, 30))      # 배치 2, 단어 30개
-tgt = torch.randint(4, 606, (2, 8))        # 배치 2, 행동 8개
-print(model(src, tgt).shape)               # (2, 8, chunk_size, 606) 이 나와야 함
-model_c = transformer(chunk_size=4)
-print(model_c(src, tgt).shape)    # torch.Size([2, 8, 4, 606])
+    @classmethod
+    def load(cls, path):
+        ckpt = torch.load(path, map_location="cpu")
+        model = cls(chunk_size=ckpt["chunk_size"])
+        model.load_state_dict(ckpt["state_dict"])
+        return model
+
+# 확인용
+if __name__ == "__main__":
+    model = transformer()
+    src = torch.randint(1, 1222, (2, 30))     
+    tgt = torch.randint(4, 606, (2, 8))        
+    print(model(src, tgt).shape)            
+    model_c = transformer(chunk_size=4)
+    print(model_c(src, tgt).shape)
+    print(model.predict(["walk to the fridge", "pick up the apple"]))   # 학습 전이라 무작위 행동 2개
+    print(model_c.predict(["walk to the fridge", "pick up the apple", "go to the sink"]))   # chunk 4인데 3개만 나와야 함
 
