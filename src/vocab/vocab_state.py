@@ -1,4 +1,4 @@
-from make_vocab import load_vocab, load_data, tokenize, encode
+from src.vocab.make_vocab import load_vocab, load_data, tokenize, encode
 
 def oov_list(sequence, stoi):
     total, oov, seq_with_oov = 0, 0, 0

@@ -23,6 +23,12 @@ def load_vocab(vocab_type=None):
     itos = obj["itos"]
     return itos, build_stoi(itos)
 
+# 데이터에서 액션과 문장을 인코딩하여 토큰 ID로 반환
+def prepare(line, words_stoi, actions_stoi):
+    actions = encode(line["actions"], actions_stoi)
+    steps = [encode(tokenize(s), words_stoi) for s in line["steps"]]
+    return actions, steps
+
 # 초기 vocab을 만들 때 base.yaml 파일에 special tokens을 단어와 액션별로 가져와서 vocab의 맨 앞에 추가
 def prepend_special_tokens(vocab, vocab_type ="words"):
     cfg = load_config()
@@ -57,6 +63,13 @@ def encode(tokens, stoi):
 # 인덱스를 단어로 반환
 def decode(ids, itos):
     return [itos[i] for i in ids]
+
+def to_ids(raw, words_stoi, actions_stoi):
+    return [
+        (encode(line["actions"], actions_stoi),
+         [encode(tokenize(s), words_stoi) for s in line["steps"]])
+        for line in raw
+    ]
 
 # 
 def save_vocab(vocab_type="words", min_freq = None, specials=None, itos=None):
