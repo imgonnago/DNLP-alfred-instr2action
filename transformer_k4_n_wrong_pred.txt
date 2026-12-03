@@ -1,0 +1,130 @@
+330
+trial_T20190907_061347_004735 | pick_two_obj_and_place 11
+   X GotoLocation_sinkbasin | GotoLocation_countertop | Walk towards the fridge, then turn right and walk forward and turn right to face the counter.
+   O PickupObject_apple | PickupObject_apple | Pick up the green up inside the sink on the right side.
+   O GotoLocation_countertop | GotoLocation_countertop | Turn around to face the counter.
+   O PutObject_apple_countertop | PutObject_apple_countertop | Put the apple down in front of the salt shaker.
+   X GotoLocation_countertop | PickupObject_butterknife | Look down towards the edge of the counter.
+   X PickupObject_butterknife | SliceObject_apple | Pick up the knife from the edge of the counter.
+   X GotoLocation_apple | PutObject_butterknife_countertop | Move towards the apple with the knife.
+   X SliceObject_apple | PickupObject_apple | Cut the apple on the counter with the knife.
+   X GotoLocation_apple | GotoLocation_sinkbasin | Turn around and face the sink.
+   X SliceObject_apple | CleanObject_apple | Cut the apple that is inside of the sink.
+   X PutObject_butterknife_sinkbasin | PickupObject_pot | Place the knife into the sink.
+   X PickupObject_apple | PutObject_apple_countertop | Pick up an apple slice out of the sink.
+   X GotoLocation_countertop | PutObject_pot_diningtable | Turn around to face the counter.
+   X PutObject_apple_countertop | PickupObject_tissuebox | Place the apple slice the the left of the previously sliced apple.
+trial_T20190908_025158_582174 | pick_heat_then_place_in_recep 10
+   O GotoLocation_countertop | GotoLocation_countertop | Turn to your left and go to the refrigerator, then make a right and turn to the counter on your left, above the dishwasher.
+   X PickupObject_bread | PickupObject_knife | Pick up the loaf of bread, on the counter, behind the knife.
+   X GotoLocation_countertop | GotoLocation_bread | Take a few steps back, away from the counter.
+   X PutObject_bread_countertop | GotoLocation_countertop | Place the loaf of bread back on the counter, but near the edge closest to you.
+   X PickupObject_knife | PutObject_knife_countertop | Pick up the knife on the counter, behind the bread.
+   X SliceObject_bread | GotoLocation_countertop | Cut the bread on the counter into slices.
+   O PutObject_knife_countertop | PutObject_knife_countertop | Put the knife back on the counter, to the right of the loaf of bread.
+   X PickupObject_bread | GotoLocation_microwave | Pick up the end bread slice from the counter.
+   X GotoLocation_microwave | HeatObject_bread | Turn to your right and go to the microwave, above the stove, on your left.
+   X HeatObject_bread | GotoLocation_countertop | Place the slice of bread in the microwave, warm it up, then remove it from the microwave.
+   X GotoLocation_countertop | PutObject_bread_countertop | Step back from the microwave, then turn to your right and go to the counter with the coffee maker on it, to your left.
+   X PutObject_bread_countertop | GotoLocation_countertop | Place the slice of bread on the counter, to the right of the apple.
+trial_T20190907_061347_004735 | pick_two_obj_and_place 10
+   O GotoLocation_sinkbasin | GotoLocation_sinkbasin | Go straight, turn right after passing the kitchen island, go straight to the fridge, turn right, go straight, turn right at the sink.
+   O PickupObject_apple | PickupObject_apple | Take the apple on the right from the sink.
+   O GotoLocation_countertop | GotoLocation_countertop | Turn around, go to the counter over the dishwasher.
+   O PutObject_apple_countertop | PutObject_apple_countertop | Put the apple on the right of the statue and in front of the salt.
+   X GotoLocation_countertop | PickupObject_butterknife | Stay at the counter.
+   X PickupObject_butterknife | SliceObject_apple | Take the knife from the counter.
+   X GotoLocation_apple | PutObject_butterknife_countertop | Stay at the counter.
+   X SliceObject_apple | PickupObject_apple | Cut the apple into pieces.
+   X GotoLocation_apple | GotoLocation_sinkbasin | Turn around, go to the sink.
+   X SliceObject_apple | CleanObject_apple | Cut the apple in the sink into pieces.
+   X PutObject_butterknife_sinkbasin | GotoLocation_countertop | Put the knife in the sink.
+   X PickupObject_apple | PutObject_apple_countertop | Take a piece of apple from the sink.
+   X GotoLocation_countertop | PickupObject_pan | Turn around, go to the counter over the dishwasher.
+   X PutObject_apple_countertop | GotoLocation_microwave | Put the piece of apple to the left of the other cut apple.
+trial_T20190907_061347_004735 | pick_two_obj_and_place 10
+   O GotoLocation_sinkbasin | GotoLocation_sinkbasin | Begin walking across the room, then hang a right and walk around the island to the sink.
+   O PickupObject_apple | PickupObject_apple | Pick up the green apple in the right side of the sink basin.
+   O GotoLocation_countertop | GotoLocation_countertop | Turn around and walk over to the section of counter above the dish washer.
+   O PutObject_apple_countertop | PutObject_apple_countertop | Put the apple on the counter to the left of the golden statue.
+   X GotoLocation_countertop | PickupObject_butterknife | Look down at the butter knife on the counter.
+   X PickupObject_butterknife | SliceObject_apple | Pick up the butter knife off of the counter in front of you.
+   X GotoLocation_apple | PutObject_butterknife_countertop | Look up at the green apple on the counter.
+   X SliceObject_apple | PickupObject_apple | Cut the apple that is to the left of the statue into three pieces with the butter knife.
+   X GotoLocation_apple | GotoLocation_pot | Turn right and walk over to the sink.
+   X SliceObject_apple | CleanObject_apple | Use the butter knife to slice the lime in the sink into three pieces.
+   X PutObject_butterknife_sinkbasin | PickupObject_pot | Put the butter knife into the sink below the potato.
+   X PickupObject_apple | PutObject_apple_sinkbasin | Pick up middle lime slice out of the sink.
+   X GotoLocation_countertop | PutObject_pot_diningtable | Turn right and walk to the section of counter above the dish washer.
+   X PutObject_apple_countertop | GotoLocation_microwave | Put the slice of lime onto the counter to the left of the sliced apple.
+trial_T20190907_061347_004735 | pick_two_obj_and_place 10
+   O GotoLocation_sinkbasin | GotoLocation_sinkbasin | Walk around the room the face the sink.
+   O PickupObject_apple | PickupObject_apple | take an apple from the sink.
+   O GotoLocation_countertop | GotoLocation_countertop | Turn around to face the counter.
+   O PutObject_apple_countertop | PutObject_apple_countertop | Place the apple on the counter.
+   X GotoLocation_countertop | PickupObject_butterknife | Turn to face the knife on the sink.
+   X PickupObject_butterknife | SliceObject_apple | Pick up the knife on the counter.
+   X GotoLocation_apple | PutObject_butterknife_countertop | Turn to face the apple on the counter.
+   X SliceObject_apple | PickupObject_apple | Cut the apple into 3 slices.
+   X GotoLocation_apple | GotoLocation_sinkbasin | Turn around to face the sink.
+   X SliceObject_apple | CleanObject_apple | Cut the apple in the sink into 3 slices.
+   X PutObject_butterknife_sinkbasin | GotoLocation_sinkbasin | Put the knife in the sink.
+   X PickupObject_apple | PutObject_apple_sinkbasin | Pick up a piece of apple from in the sink.
+   X GotoLocation_countertop | PutObject_apple_pot | Turn around to face the counter.
+   X PutObject_apple_countertop | PutObject_fork_sinkbasin | place the piece of apple to the left of the other apple.
+trial_T20190907_061133_385225 | pick_two_obj_and_place 9
+   O GotoLocation_garbagecan | GotoLocation_garbagecan | Walk to the trash can in the kitchen
+   X PickupObject_apple | PickupObject_spraybottle | Bend down and get the fruit out of the trash
+   O GotoLocation_countertop | GotoLocation_countertop | Turn around and walk to the counter by the fridge
+   X PutObject_apple_countertop | PutObject_pan_countertop | Set the fruit down on the counter
+   X PickupObject_knife | PickupObject_butterknife | Take the knife and cut the fruit in to slices
+   X SliceObject_apple | PickupObject_knife | Take the knife to the kitchen sink
+   X GotoLocation_apple | PutObject_butterknife_countertop | Slice the fruit that is in the sink
+   X SliceObject_apple | PutObject_butterknife_sinkbasin | Set the knife down in the sink
+   X PutObject_knife_sinkbasin | PutObject_knife_countertop | Pick a slice of fruit from the kitchen sink
+   X PickupObject_apple | PutObject_candle_drawer | Turn around in the kitchen
+   O GotoLocation_countertop | GotoLocation_countertop | Walk back to the counter
+   X PutObject_apple_countertop | GotoLocation_countertop | Set the fruit down on the counter
+trial_T20190906_224631_058932 | pick_cool_then_place_in_recep 8
+   O GotoLocation_countertop | GotoLocation_countertop | Turn left, go towards the coffee maker, turn left go to the dishwasher on the right.
+   O PickupObject_knife | PickupObject_knife | Take the yellow handle knife from the counter behind the bread.
+   X SliceObject_bread | GotoLocation_bread | Cut the bread into slices.
+   X GotoLocation_countertop | SliceObject_bread | Stay at the counter.
+   O PutObject_knife_countertop | PutObject_knife_countertop | Put the knife on the counter in front of the bread and spatula.
+   X GotoLocation_countertop | PickupObject_bread | Stay at the counter.
+   X PickupObject_bread | GotoLocation_fridge | Take a slice of bread from the counter.
+   X GotoLocation_fridge | CoolObject_bread | Turn left, go to the white refrigerator.
+   X CoolObject_bread | GotoLocation_microwave | Put the bread in the refrigerator on the shelf with the potato in front of the bowl. Close then open the fridge door. Take the bread from the fridge.
+   X GotoLocation_microwave | PutObject_bread_microwave | Turn right, go in front of the oven.
+   X PutObject_bread_microwave | GotoLocation_fridge | Put the bread in the microwave above the oven.
+trial_T20190906_224631_058932 | pick_cool_then_place_in_recep 8
+   O GotoLocation_countertop | GotoLocation_countertop | Go as far as you can to your left, then turn left again and continue to the counter to the right of the fridge.
+   O PickupObject_knife | PickupObject_knife | Pick up the knife behind the loaf of bread on the counter.
+   O SliceObject_bread | SliceObject_bread | Slice the right half of the loaf of bread.
+   X GotoLocation_countertop | PutObject_knife_countertop | Move one step to the right.
+   X PutObject_knife_countertop | PickupObject_bread | Put the knife on the counter, in front of the bread and spatula, parallel to the edge of the counter
+   X GotoLocation_countertop | GotoLocation_fridge | Go back one step to the left.
+   X PickupObject_bread | CoolObject_bread | Remove leftmost slice of bread, from near the center of the loaf.
+   X GotoLocation_fridge | GotoLocation_microwave | Take the bread slice to the refrigerator on your left.
+   X CoolObject_bread | PutObject_bread_microwave | Put the bread on the middle of the center refrigerator shelf and close the refrigerator, then open it and take the bread slice back out and close the door.
+   X GotoLocation_microwave | GotoLocation_fridge | Move to your right to stand facing the stove.
+   X PutObject_bread_microwave | PutObject_bread_fridge | Put the slice of bread into the microwave above the stove.
+trial_T20190908_073839_704604 | pick_heat_then_place_in_recep 8
+   X GotoLocation_sinkbasin | GotoLocation_knife | Walk 1 step to the front, turn right, walk straight, turn right near the fridge and turn right to face the sink.
+   X PickupObject_butterknife | PickupObject_knife | Pick up the knife near the fork in the sink.
+   O GotoLocation_apple | GotoLocation_apple | Walk to your right, turn right near the fridge and turn right to go to the black trash can.
+   O SliceObject_apple | SliceObject_apple | Cut the apple in the trash can.
+   X PutObject_butterknife_garbagecan | GotoLocation_garbagecan | Put the knife in the trash can.
+   X PickupObject_apple | PutObject_knife_garbagecan | Pick up a slice of apple from the trash can.
+   X GotoLocation_microwave | GotoLocation_fridge | Walk to your left, turn right near the fridge, walk straight, turn right to go to the stove and look up to the microwave on top of the stove.
+   X HeatObject_apple | PickupObject_apple | Open the microwave, put the slice of apple in, heat it for a few seconds, pick it up again and close the microwave
+   X GotoLocation_garbagecan | GotoLocation_microwave | Go back to the black trash can near the fridge.
+   X PutObject_apple_garbagecan | HeatObject_apple | Put the slice of apple in the trash can.
+trial_T20190908_123236_460615 | pick_and_place_with_movable_recep 7
+   X GotoLocation_sinkbasin | GotoLocation_countertop | Take a tiny step forward then turn left to face the sink and step towards it.
+   X PickupObject_glassbottle | PickupObject_winebottle | Pick up the glass battle that's in the sink.
+   X GotoLocation_plate | GotoLocation_fridge | Turn around and take a step left then step towards the counter and look up.
+   X PutObject_glassbottle_plate | PutObject_winebottle_cabinet | Open the cupboard doors and put the bottle on the plate that's up there.
+   X PickupObject_plate | GotoLocation_sinkbasin | Pick up the plate with the bottle on it and then close the doors.
+   X GotoLocation_sinkbasin | PutObject_bowl_sinkbasin | Turn around and take a step to your left then walk towards the sink.,
+   X PutObject_plate_sinkbasin | PickupObject_plate | Put the plate in the sink.

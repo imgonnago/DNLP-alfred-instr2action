@@ -1,0 +1,109 @@
+531
+trial_T20190907_061133_385225 | pick_two_obj_and_place 9
+   O GotoLocation_garbagecan | GotoLocation_garbagecan | Walk to the trash can in the kitchen
+   X PickupObject_apple | PickupObject_potato | Bend down and get the fruit out of the trash
+   O GotoLocation_countertop | GotoLocation_countertop | Turn around and walk to the counter by the fridge
+   X PutObject_apple_countertop | PutObject_potato_countertop | Set the fruit down on the counter
+   X PickupObject_knife | SliceObject_potato | Take the knife and cut the fruit in to slices
+   X SliceObject_apple | GotoLocation_potato | Take the knife to the kitchen sink
+   X GotoLocation_apple | SliceObject_potato | Slice the fruit that is in the sink
+   X SliceObject_apple | PutObject_knife_sinkbasin | Set the knife down in the sink
+   X PutObject_knife_sinkbasin | PickupObject_potato | Pick a slice of fruit from the kitchen sink
+   X PickupObject_apple | GotoLocation_pot | Turn around in the kitchen
+   O GotoLocation_countertop | GotoLocation_countertop | Walk back to the counter
+   X PutObject_apple_countertop | PutObject_butterknife_countertop | Set the fruit down on the counter
+trial_T20190907_155109_353266 | pick_and_place_with_movable_recep 6
+   O GotoLocation_countertop | GotoLocation_countertop | Turn around, head in to the kitchen
+   X PickupObject_spoon | PutObject_cup_countertop | Stand in front of the counter next to the fridge
+   X GotoLocation_mug | PickupObject_spoon | Take the spoon from the counter
+   X PutObject_spoon_mug | GotoLocation_mug | Go to the fridge, open the door
+   X PickupObject_mug | PutObject_spoon_mug | Put the spoon inside the white mug inside the fridge
+   X GotoLocation_countertop | PickupObject_mug | Take the white mug out of the fridge, close the door
+   X PutObject_mug_countertop | GotoLocation_microwave | Turn right, walk in to kitchen, put the white mug on the counter
+trial_T20190908_025158_582174 | pick_heat_then_place_in_recep 6
+   O GotoLocation_countertop | GotoLocation_countertop | turn around, go to your left to the counter that is to the right of the white fridge
+   X PickupObject_bread | PickupObject_knife | pick up the loaf of bread that is on the very rear of the counter
+   X GotoLocation_countertop | PutObject_potato_countertop | place it to the front of the counter
+   X PutObject_bread_countertop | PickupObject_knife | pick up the knife with the yellow handle
+   X PickupObject_knife | SliceObject_bread | cut the bread into several slices
+   X SliceObject_bread | GotoLocation_countertop | continue cutting the bread
+   X PutObject_knife_countertop | PutObject_butterknife_countertop | place the knife back on the counter next to the lettuce
+   O PickupObject_bread | PickupObject_bread | pick up a slice of the bread that you cut
+   O GotoLocation_microwave | GotoLocation_microwave | take the bread to the stove top that is to the right of the counter
+   O HeatObject_bread | HeatObject_bread | place the bread in the microwave, cook it and remove the bread
+   O GotoLocation_countertop | GotoLocation_countertop | take the bread to the counter top to the right of the stove
+   O PutObject_bread_countertop | PutObject_bread_countertop | place the bread on the counter top next to the green pepper
+trial_T20190910_160038_224287 | pick_heat_then_place_in_recep 6
+   O GotoLocation_countertop | GotoLocation_countertop | turn left and then turn right at the fridge going just pass it to the counter on the left
+   X PickupObject_knife | PickupObject_butterknife | pick up the knife on the counter
+   O GotoLocation_tomato | GotoLocation_tomato | turn left and then right crossing over to the sink
+   X SliceObject_tomato | PickupObject_tomato | cut a slice out of the tomato
+   X PutObject_knife_sinkbasin | CleanObject_tomato | place knife in the sink and pick up tomato slice
+   X PickupObject_tomato | GotoLocation_microwave | turn around and go to the microwave over the stove
+   X GotoLocation_microwave | PutObject_tomato_microwave | place tomato in the microwave
+   X HeatObject_tomato | HeatObject_plate | close the door and turn on for several seconds and then take it out and close the door
+   O GotoLocation_sinkbasin | GotoLocation_sinkbasin | turn around and go back to the sink
+   O PutObject_tomato_sinkbasin | PutObject_tomato_sinkbasin | place the tomato in the sink
+trial_T20190907_061347_004735 | pick_two_obj_and_place 6
+   X GotoLocation_sinkbasin | GotoLocation_countertop | Walk towards the fridge, then turn right and walk forward and turn right to face the counter.
+   X PickupObject_apple | PickupObject_dishsponge | Pick up the green up inside the sink on the right side.
+   O GotoLocation_countertop | GotoLocation_countertop | Turn around to face the counter.
+   X PutObject_apple_countertop | PutObject_knife_countertop | Put the apple down in front of the salt shaker.
+   O GotoLocation_countertop | GotoLocation_countertop | Look down towards the edge of the counter.
+   O PickupObject_butterknife | PickupObject_butterknife | Pick up the knife from the edge of the counter.
+   O GotoLocation_apple | GotoLocation_apple | Move towards the apple with the knife.
+   O SliceObject_apple | SliceObject_apple | Cut the apple on the counter with the knife.
+   O GotoLocation_apple | GotoLocation_apple | Turn around and face the sink.
+   O SliceObject_apple | SliceObject_apple | Cut the apple that is inside of the sink.
+   X PutObject_butterknife_sinkbasin | PutObject_knife_sinkbasin | Place the knife into the sink.
+   O PickupObject_apple | PickupObject_apple | Pick up an apple slice out of the sink.
+   X GotoLocation_countertop | GotoLocation_sinkbasin | Turn around to face the counter.
+   X PutObject_apple_countertop | PutObject_apple_sinkbasin | Place the apple slice the the left of the previously sliced apple.
+trial_T20190907_061347_004735 | pick_two_obj_and_place 6
+   X GotoLocation_sinkbasin | GotoLocation_countertop | Walk around the room the face the sink.
+   O PickupObject_apple | PickupObject_apple | take an apple from the sink.
+   X GotoLocation_countertop | GotoLocation_plate | Turn around to face the counter.
+   X PutObject_apple_countertop | PutObject_apple_plate | Place the apple on the counter.
+   O GotoLocation_countertop | GotoLocation_countertop | Turn to face the knife on the sink.
+   O PickupObject_butterknife | PickupObject_butterknife | Pick up the knife on the counter.
+   O GotoLocation_apple | GotoLocation_apple | Turn to face the apple on the counter.
+   O SliceObject_apple | SliceObject_apple | Cut the apple into 3 slices.
+   O GotoLocation_apple | GotoLocation_apple | Turn around to face the sink.
+   O SliceObject_apple | SliceObject_apple | Cut the apple in the sink into 3 slices.
+   X PutObject_butterknife_sinkbasin | PutObject_knife_sinkbasin | Put the knife in the sink.
+   O PickupObject_apple | PickupObject_apple | Pick up a piece of apple from in the sink.
+   X GotoLocation_countertop | GotoLocation_microwave | Turn around to face the counter.
+   X PutObject_apple_countertop | PutObject_apple_microwave | place the piece of apple to the left of the other apple.
+trial_T20190912_221141_608117 | pick_two_obj_and_place 6
+   X GotoLocation_cabinet | GotoLocation_countertop | Make a right and step forward then turn left at the island.
+   X PickupObject_peppershaker | PickupObject_saltshaker | Open the cabinet and take out a salt shaker. Shut the cabinet.
+   O GotoLocation_drawer | GotoLocation_drawer | Turn right then walk forward. Turn around once you are past the sink.
+   X PutObject_peppershaker_drawer | PutObject_saltshaker_drawer | Open the second drawer and put the salt shaker inside.
+   X GotoLocation_cabinet | GotoLocation_countertop | Walk forward and make a right and face the oven.
+   X PickupObject_peppershaker | PickupObject_saltshaker | Open the cabinet above the cabinet and take out a salt shaker. Shut the cabinet.
+   O GotoLocation_drawer | GotoLocation_drawer | Take the shaker and turn around and step to the right.
+   X PutObject_peppershaker_drawer | PutObject_saltshaker_drawer | Open the second drawer and put the salt shaker inside.
+trial_T20190909_081720_491733 | pick_two_obj_and_place 6
+   X GotoLocation_toilet | GotoLocation_countertop | Make a left to reach the sink across the room.
+   X PickupObject_soapbar | PickupObject_soapbottle | Pick up the bar of soap from the sink countertop, the one farthest to the right.
+   O GotoLocation_cabinet | GotoLocation_cabinet | Turn to face the cabinet under the sink.
+   X PutObject_soapbar_cabinet | PutObject_soapbottle_cabinet | Put the bar of soap in the rightmost cabinet under the sink.
+   X GotoLocation_countertop | GotoLocation_soapbottle | Walk to the left-hand sink.
+   X PickupObject_soapbar | PickupObject_soapbottle | Pick up the bar of soap sitting in between the two sinks.
+   O GotoLocation_cabinet | GotoLocation_cabinet | Turn to face the cabinet under the right sink.
+   X PutObject_soapbar_cabinet | PutObject_soapbottle_cabinet | Put the other bar of soap in the rightmost cabinet under the sink.
+trial_T20190913_033141_859977 | pick_and_place_with_movable_recep 5
+   X GotoLocation_cabinet | GotoLocation_countertop | Turn to your right and go to the windows at the end of the room, then turn left and go to the cabinets straight ahead, below the coffee maker.
+   X PickupObject_bowl | PickupObject_ladle | Open the cabinets below the coffee maker and remove a bowl.
+   X GotoLocation_countertop | GotoLocation_bowl | Step closer to the cabinet in front of you.
+   X PutObject_bowl_countertop | PutObject_cellphone_bowl | Set the bowl on the counter in front of you.
+   O PickupObject_egg | PickupObject_egg | Pick up the egg on the counter that is the furthest to the back.
+   X PutObject_egg_bowl | PutObject_egg_plate | Place the egg in the bowl on the counter.
+trial_T20190907_144303_250492 | pick_and_place_with_movable_recep 5
+   X GotoLocation_sinkbasin | GotoLocation_pen | Walk straight and then make a turn to the right
+   X PickupObject_fork | GotoLocation_sinkbasin | Walk over to the sink
+   X GotoLocation_cup | PickupObject_fork | Grab the fork from the sink
+   X PutObject_fork_cup | GotoLocation_cup | Carry it over to the counter
+   X PickupObject_cup | PutObject_fork_cup | Place the fork inside the green cup
+   O GotoLocation_sinkbasin | GotoLocation_sinkbasin | Go back to the kitchen sink
+   O PutObject_cup_sinkbasin | PutObject_cup_sinkbasin | Place the green cup and the fork in the sink
