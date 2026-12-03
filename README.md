@@ -28,10 +28,6 @@ pip install -r requirements.txt
 
 > 본 프로젝트에서는 **지시문**과 **행동 시퀀스**만 사용.
 
-- **train : 21004**
-- **valid : 820**
-- **test : 815**
-
 ```
 # 7z 설치
 # 맥 brew install p7zip
@@ -65,6 +61,9 @@ python -m src.data_processing
 ```
 - 출력: `data/processed/{train,valid,test}.jsonl`, `data/processed/extract_report.json`
 - 분할: train = `train`, valid = `valid_seen`, test = `valid_unseen` (공식 분할 사용)
+- **train : 21004**
+- **valid : 820**
+- **test : 815**
 
 ---
 ### 2. vocab 구축
