@@ -28,6 +28,10 @@ pip install -r requirements.txt
 
 > 본 프로젝트에서는 **지시문**과 **행동 시퀀스**만 사용.
 
+- **train : 21004**
+- **valid : 820**
+- **test : 815**
+
 ```
 # 7z 설치
 # 맥 brew install p7zip
@@ -66,9 +70,6 @@ python -m src.data_processing
 ### 2. vocab 구축
 입력(지시문)과 출력(행동)은 서로 겹치지 않는 집합이므로 어휘를 분리하여 구성함. HMM에서 각각 **관측 집합(방출), 상태 집합(hidden)**이 되고, transformer에서는 인코더 입력 임베딩과 디코더 입력 및 출력층에 쓰임. 단어는 희귀어를 `<unk>`으로 쓰기 위해 **최소 빈도 3**, 행동은 train에 한번이라도 등장한 모든 행동을 유지 해야 하므로 **최소 빈도 1**로 설정.
 
-- **train : 21004**
-- **valid : 820**
-- **test : 815**
 - **words vocab (vocab_words.json)**
 
 |min_freq|special|size|
