@@ -112,27 +112,93 @@ python -m src.train --model transformer --chunk_size 4 --epochs 40 --lr 0.0001 >
 python -m src.predict --model hmm --ckpt outputs/hmm/hmm.npz --split test \
     --save_preds outputs/hmm/test_preds.jsonl --save_metrics outputs/hmm/test_metrics.json
 
-python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k1.pt --split test \ --save_preds outputs/transformer/test_preds_k1.jsonl --save_metrics outputs/transformer/test_metrics_k1.json
+python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k1.pt --split test \ 
+--save_preds outputs/transformer/test_preds_k1.jsonl --save_metrics outputs/transformer/test_metrics_k1.json
 
-python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k4.pt --split test \ --save_preds outputs/transformer/test_preds_k4.jsonl --save_metrics outputs/transformer/test_metrics_k4.json
+python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k4.pt --split test \ 
+--save_preds outputs/transformer/test_preds_k4.jsonl --save_metrics outputs/transformer/test_metrics_k4.json
 ```
  - 출력 지표: 행동 정확도(step accuracy), 시퀀스 완전일치(sequence exact match), 미등록어 포함 문장 정확도
 
 ---
 ### 5. 새 입력 예측
+
 `examples/new_inputs.jaon`에 샘플마다 문장 리스트를 추가. 문장 수만큼 행동을 예측.
+
+| # | 목적 | 지시문 |
+|---|---|---|
+| 1 | 흔한 표현 (기준) | Turn around and walk to the fridge. / Open the fridge and take out the apple. / Turn left and walk to the sink. / Put the apple in the sink. |
+| 2 | 미등록어 (**teacup**) | Walk forward to the kitchen counter. / Grab the **teacup** from the counter. / Carry the **teacup** to the cabinet on your right. / Place the **teacup** inside the cabinet. |
+| 3 | 경유지와 목적지 (사례 2) | Walk past the counter and keep going until you reach the sink. / Pick up the cup from the sink. / Turn around and walk to the dining table. / Put the cup on the dining table. |
+| 4 | 장거리 의존성 (사례 1): 물체를 "it"으로만 지칭 | Go to the desk in front of you. / Pick up the pen on the desk. / Turn right and walk to the bed. / Turn left and walk to the shelf next to the window. / Put it on the shelf. |
+| 5 | 조명 종류 (사례 3) | Walk to the desk. / Pick up the book from the desk. / Walk to the tall lamp standing in the corner of the room. / Turn on the lamp. |
+
+
+실행:
 ```
-# Example
-[
-  ["Walk to the fridge.", "Take out the apple.", "Go to the sink.", "Put the apple in the sink."]
-]
+python -m src.predict --model hmm --ckpt outputs/hmm/hmm.npz --input data/new_inputs.json
+python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k1.pt --input data/new_inputs.json
+python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k4.pt --input data/new_inputs.json
 ```
 
+### hmm
+
 ```
-# HMM
-python -m src.predict --model hmm --ckpt outputs/hmm/hmm.npz --input examples/new_inputs.json
-# Transformer
-python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k1.pt --input examples/new_inputs.json
+# 1
+Input: ['Turn around and walk to the fridge.', 'Open the fridge and take out the apple.', 'Turn left and walk to the sink.', 'Put the apple in the sink.']
+Prediction →→ ['GotoLocation_fridge', 'CoolObject_apple', 'GotoLocation_sinkbasin', 'PutObject_apple_sinkbasin']
+# 2
+Input: ['Walk forward to the kitchen counter.', 'Grab the teacup from the counter.', 'Carry the teacup to the cabinet on your right.', 'Place the teacup inside the cabinet.']
+Prediction →→ ['GotoLocation_countertop', 'PickupObject_candle', 'GotoLocation_cabinet', 'PutObject_knife_cabinet']
+#3
+Input: ['Walk past the counter and keep going until you reach the sink.', 'Pick up the cup from the sink.', 'Turn around and walk to the dining table.', 'Put the cup on the dining table.']
+Prediction →→ ['GotoLocation_countertop', 'PickupObject_cup', 'GotoLocation_diningtable', 'PutObject_cup_diningtable']
+#4
+Input: ['Go to the desk in front of you.', 'Pick up the pen on the desk.', 'Turn right and walk to the bed.', 'Turn left and walk to the shelf next to the window.', 'Put it on the shelf.']
+Prediction →→ ['GotoLocation_desk', 'PickupObject_pen', 'GotoLocation_mug', 'GotoLocation_shelf', 'PutObject_mug_shelf']
+#5
+Input: ['Walk to the desk.', 'Pick up the book from the desk.', 'Walk to the tall lamp standing in the corner of the room.', 'Turn on the lamp.']
+Prediction →→ ['GotoLocation_desk', 'PickupObject_pencil', 'GotoLocation_floorlamp', 'ToggleObject_floorlamp']
+```
+
+### transformer_chunk_sizn_1
+
+```
+#1
+Input: ['Turn around and walk to the fridge.', 'Open the fridge and take out the apple.', 'Turn left and walk to the sink.', 'Put the apple in the sink.']
+Prediction →→ ['GotoLocation_fridge', 'PickupObject_apple', 'GotoLocation_sinkbasin', 'CleanObject_apple']
+#2
+Input: ['Walk forward to the kitchen counter.', 'Grab the teacup from the counter.', 'Carry the teacup to the cabinet on your right.', 'Place the teacup inside the cabinet.']
+Prediction →→ ['GotoLocation_countertop', 'PickupObject_peppershaker', 'GotoLocation_cabinet', 'PutObject_peppershaker_cabinet']
+#3
+Input: ['Walk past the counter and keep going until you reach the sink.', 'Pick up the cup from the sink.', 'Turn around and walk to the dining table.', 'Put the cup on the dining table.']
+Prediction →→ ['GotoLocation_sinkbasin', 'PickupObject_cup', 'GotoLocation_diningtable', 'PutObject_cup_diningtable']
+#4
+Input: ['Go to the desk in front of you.', 'Pick up the pen on the desk.', 'Turn right and walk to the bed.', 'Turn left and walk to the shelf next to the window.', 'Put it on the shelf.']
+Prediction →→ ['GotoLocation_desk', 'PickupObject_pen', 'GotoLocation_shelf', 'PutObject_pen_shelf', 'GotoLocation_dresser']
+#5
+Input: ['Walk to the desk.', 'Pick up the book from the desk.', 'Walk to the tall lamp standing in the corner of the room.', 'Turn on the lamp.']
+Prediction →→ ['GotoLocation_desk', 'PickupObject_book', 'GotoLocation_desklamp', 'ToggleObject_desklamp']
+```
+
+### transformer_chunk_size_4
+
+```
+# 1
+Input: ['Turn around and walk to the fridge.', 'Open the fridge and take out the apple.', 'Turn left and walk to the sink.', 'Put the apple in the sink.']
+Prediction →→ ['GotoLocation_fridge', 'PickupObject_apple', 'GotoLocation_sinkbasin', 'CleanObject_apple']
+# 2
+Input: ['Walk forward to the kitchen counter.', 'Grab the teacup from the counter.', 'Carry the teacup to the cabinet on your right.', 'Place the teacup inside the cabinet.']
+Prediction →→ ['GotoLocation_countertop', 'PickupObject_candle', 'GotoLocation_shelf', 'ToggleObject_floorlamp']
+# 3
+Input: ['Walk past the counter and keep going until you reach the sink.', 'Pick up the cup from the sink.', 'Turn around and walk to the dining table.', 'Put the cup on the dining table.']
+Prediction →→ ['GotoLocation_countertop', 'PickupObject_cup', 'GotoLocation_diningtable', 'PutObject_glassbottle_diningtable']
+# 4
+Input: ['Go to the desk in front of you.', 'Pick up the pen on the desk.', 'Turn right and walk to the bed.', 'Turn left and walk to the shelf next to the window.', 'Put it on the shelf.']
+Prediction →→ ['GotoLocation_desk', 'PickupObject_pen', 'GotoLocation_shelf', 'PutObject_pen_shelf', 'GotoLocation_desk']
+# 5
+Input: ['Walk to the desk.', 'Pick up the book from the desk.', 'Walk to the tall lamp standing in the corner of the room.', 'Turn on the lamp.']
+Prediction →→ ['GotoLocation_desk', 'PickupObject_book', 'GotoLocation_desklamp', 'ToggleObject_desklamp']
 ```
 
 학습된 모델 체크포인트는 올리지 않음. 위 1~3단계로 재학습하면 `base.yaml`의 `seed`42로 같은 설정 재현 가능.
@@ -377,82 +443,3 @@ HMM은 직전 행동 하나만 보기 때문에 문장 단어에 더 의존했�
 4. **chunk 크기(B vs C)의 효과는 뚜렷하지 않음.** 싱크대에 놓기 → 씻기 오류는 B 7회, C 0회였지만(사례 9), 사례 10에서는 C도 싱크대의 사과를 씻기로 예측함. 전체 단계 정확도 차이는 0.36%p이고, McNemar 검정에서도 유의하지 않음(샘플 단위 p = 1.00, 단계 단위 p = 0.44).
 5. **미등록어**: 미등록어 포함 문장 정확도는 A 63.6%, B 59.1%, C 65.9%(n=44)로, 모델 간 차이를 결론 내릴 수 없음(사례 8).
 6. **데이터 노이즈**: 문장과 라벨이 밀리거나(사례 6), 물체 이름이 다르거나(사례 5), 지시문에 오타가 있거나 정답 시퀀스가 비전형적인(사례 10) 샘플이 존재. 이런 샘플의 비율은 정량적으로 확인하지 않았음.
- 
- ## 4. 직접 만든 새 입력 5개. 
-
-파일: `data/new_inputs.txt`
-
-| # | 목적 | 지시문 |
-|---|---|---|
-| 1 | 흔한 표현 (기준) | Turn around and walk to the fridge. / Open the fridge and take out the apple. / Turn left and walk to the sink. / Put the apple in the sink. |
-| 2 | 미등록어 (**teacup**) | Walk forward to the kitchen counter. / Grab the **teacup** from the counter. / Carry the **teacup** to the cabinet on your right. / Place the **teacup** inside the cabinet. |
-| 3 | 경유지와 목적지 (사례 2) | Walk past the counter and keep going until you reach the sink. / Pick up the cup from the sink. / Turn around and walk to the dining table. / Put the cup on the dining table. |
-| 4 | 장거리 의존성 (사례 1): 물체를 "it"으로만 지칭 | Go to the desk in front of you. / Pick up the pen on the desk. / Turn right and walk to the bed. / Turn left and walk to the shelf next to the window. / Put it on the shelf. |
-| 5 | 조명 종류 (사례 3) | Walk to the desk. / Pick up the book from the desk. / Walk to the tall lamp standing in the corner of the room. / Turn on the lamp. |
-
-실행:
-```bash
-python -m src.predict --model hmm --ckpt outputs/hmm/hmm.npz --input data/new_input.json
-python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k1.pt --input data/new_input.json
-python -m src.predict --model transformer --ckpt outputs/transformer/transformer_k4.pt --input data/new_input.json
-```
-
-### hmm
-
-```
-# 1
-Input: ['Turn around and walk to the fridge.', 'Open the fridge and take out the apple.', 'Turn left and walk to the sink.', 'Put the apple in the sink.']
-Prediction →→ ['GotoLocation_fridge', 'CoolObject_apple', 'GotoLocation_sinkbasin', 'PutObject_apple_sinkbasin']
-# 2
-Input: ['Walk forward to the kitchen counter.', 'Grab the teacup from the counter.', 'Carry the teacup to the cabinet on your right.', 'Place the teacup inside the cabinet.']
-Prediction →→ ['GotoLocation_countertop', 'PickupObject_candle', 'GotoLocation_cabinet', 'PutObject_knife_cabinet']
-#3
-Input: ['Walk past the counter and keep going until you reach the sink.', 'Pick up the cup from the sink.', 'Turn around and walk to the dining table.', 'Put the cup on the dining table.']
-Prediction →→ ['GotoLocation_countertop', 'PickupObject_cup', 'GotoLocation_diningtable', 'PutObject_cup_diningtable']
-#4
-Input: ['Go to the desk in front of you.', 'Pick up the pen on the desk.', 'Turn right and walk to the bed.', 'Turn left and walk to the shelf next to the window.', 'Put it on the shelf.']
-Prediction →→ ['GotoLocation_desk', 'PickupObject_pen', 'GotoLocation_mug', 'GotoLocation_shelf', 'PutObject_mug_shelf']
-#5
-Input: ['Walk to the desk.', 'Pick up the book from the desk.', 'Walk to the tall lamp standing in the corner of the room.', 'Turn on the lamp.']
-Prediction →→ ['GotoLocation_desk', 'PickupObject_pencil', 'GotoLocation_floorlamp', 'ToggleObject_floorlamp']
-```
-
-### transformer_chunk_sizn_1
-
-```
-#1
-Input: ['Turn around and walk to the fridge.', 'Open the fridge and take out the apple.', 'Turn left and walk to the sink.', 'Put the apple in the sink.']
-Prediction →→ ['GotoLocation_fridge', 'PickupObject_apple', 'GotoLocation_sinkbasin', 'CleanObject_apple']
-#2
-Input: ['Walk forward to the kitchen counter.', 'Grab the teacup from the counter.', 'Carry the teacup to the cabinet on your right.', 'Place the teacup inside the cabinet.']
-Prediction →→ ['GotoLocation_countertop', 'PickupObject_peppershaker', 'GotoLocation_cabinet', 'PutObject_peppershaker_cabinet']
-#3
-Input: ['Walk past the counter and keep going until you reach the sink.', 'Pick up the cup from the sink.', 'Turn around and walk to the dining table.', 'Put the cup on the dining table.']
-Prediction →→ ['GotoLocation_sinkbasin', 'PickupObject_cup', 'GotoLocation_diningtable', 'PutObject_cup_diningtable']
-#4
-Input: ['Go to the desk in front of you.', 'Pick up the pen on the desk.', 'Turn right and walk to the bed.', 'Turn left and walk to the shelf next to the window.', 'Put it on the shelf.']
-Prediction →→ ['GotoLocation_desk', 'PickupObject_pen', 'GotoLocation_shelf', 'PutObject_pen_shelf', 'GotoLocation_dresser']
-#5
-Input: ['Walk to the desk.', 'Pick up the book from the desk.', 'Walk to the tall lamp standing in the corner of the room.', 'Turn on the lamp.']
-Prediction →→ ['GotoLocation_desk', 'PickupObject_book', 'GotoLocation_desklamp', 'ToggleObject_desklamp']
-```
-
-### transformer_chunk_size_4
-
-```
-# 1
-Input: ['Turn around and walk to the fridge.', 'Open the fridge and take out the apple.', 'Turn left and walk to the sink.', 'Put the apple in the sink.']
-Prediction →→ ['GotoLocation_fridge', 'PickupObject_apple', 'GotoLocation_sinkbasin', 'CleanObject_apple']
-# 2
-Input: ['Walk forward to the kitchen counter.', 'Grab the teacup from the counter.', 'Carry the teacup to the cabinet on your right.', 'Place the teacup inside the cabinet.']
-Prediction →→ ['GotoLocation_countertop', 'PickupObject_candle', 'GotoLocation_shelf', 'ToggleObject_floorlamp']
-# 3
-Input: ['Walk past the counter and keep going until you reach the sink.', 'Pick up the cup from the sink.', 'Turn around and walk to the dining table.', 'Put the cup on the dining table.']
-Prediction →→ ['GotoLocation_countertop', 'PickupObject_cup', 'GotoLocation_diningtable', 'PutObject_glassbottle_diningtable']
-# 4
-Input: ['Go to the desk in front of you.', 'Pick up the pen on the desk.', 'Turn right and walk to the bed.', 'Turn left and walk to the shelf next to the window.', 'Put it on the shelf.']
-Prediction →→ ['GotoLocation_desk', 'PickupObject_pen', 'GotoLocation_shelf', 'PutObject_pen_shelf', 'GotoLocation_desk']
-# 5
-Input: ['Walk to the desk.', 'Pick up the book from the desk.', 'Walk to the tall lamp standing in the corner of the room.', 'Turn on the lamp.']
-Prediction →→ ['GotoLocation_desk', 'PickupObject_book', 'GotoLocation_desklamp', 'ToggleObject_desklamp']
-```
