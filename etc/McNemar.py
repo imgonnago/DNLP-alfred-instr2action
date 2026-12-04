@@ -1,6 +1,6 @@
 """A/B/C 쌍별 McNemar 검정 (같은 test 샘플에서의 정답 여부 비교)"""
 import json, math
-R = ""  # 저장소 루트에서 실행: python -m src.mcnemar
+R = ""  # 저장소 루트에서 실행: python etc/mcnemar
 L=lambda p:[json.loads(l) for l in open(R+p, encoding="utf-8")]
 M={"A":L("outputs/hmm/test_preds.jsonl"),"B":L("outputs/transformer/test_preds_k1.jsonl"),"C":L("outputs/transformer/test_preds_k4.jsonl")}
 
