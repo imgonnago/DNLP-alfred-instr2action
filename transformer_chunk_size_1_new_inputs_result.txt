@@ -1,0 +1,20 @@
+Input: ['Turn around and walk to the fridge.', 'Open the fridge and take out the apple.', 'Turn left and walk to the sink.', 'Put the apple in the sink.']
+Prediction →→ ['GotoLocation_fridge', 'PickupObject_apple', 'GotoLocation_sinkbasin', 'CleanObject_apple']
+
+
+Input: ['Walk forward to the kitchen counter.', 'Grab the teacup from the counter.', 'Carry the teacup to the cabinet on your right.', 'Place the teacup inside the cabinet.']
+Prediction →→ ['GotoLocation_countertop', 'PickupObject_peppershaker', 'GotoLocation_cabinet', 'PutObject_peppershaker_cabinet']
+
+
+Input: ['Walk past the counter and keep going until you reach the sink.', 'Pick up the cup from the sink.', 'Turn around and walk to the dining table.', 'Put the cup on the dining table.']
+Prediction →→ ['GotoLocation_sinkbasin', 'PickupObject_cup', 'GotoLocation_diningtable', 'PutObject_cup_diningtable']
+
+
+Input: ['Go to the desk in front of you.', 'Pick up the pen on the desk.', 'Turn right and walk to the bed.', 'Turn left and walk to the shelf next to the window.', 'Put it on the shelf.']
+Prediction →→ ['GotoLocation_desk', 'PickupObject_pen', 'GotoLocation_shelf', 'PutObject_pen_shelf', 'GotoLocation_dresser']
+
+
+Input: ['Walk to the desk.', 'Pick up the book from the desk.', 'Walk to the tall lamp standing in the corner of the room.', 'Turn on the lamp.']
+Prediction →→ ['GotoLocation_desk', 'PickupObject_book', 'GotoLocation_desklamp', 'ToggleObject_desklamp']
+
+

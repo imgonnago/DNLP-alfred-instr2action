@@ -96,7 +96,6 @@ class HMM():
         # (문장수 X 행동수)
         T, S = len(steps), self.state_size
         # 데이터에서 나온 문장의 단어에 대한 행동(열) 확률의 합. 방출 확률 행렬에서 값을 가져옴
-        # 단어 마다 606개의 행동 확률의 합으로 이루어짐.
         # ex) 한 문자에 단어 3개 [(단어에 대한 606개 행동 확률합) x (단어에 대한 606개 행동 확률합) x (단어에 대한 606개 행동 확률합)]
         emit = np.array([self.log_obs[:, sent].sum(axis=1) for sent in steps])
         # (샘플 하나당 문장 수 X 상태 행렬 사이즈)
