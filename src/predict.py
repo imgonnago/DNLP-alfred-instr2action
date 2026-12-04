@@ -42,6 +42,7 @@ def run_inputs(model, path):
     for sentenes in examples:
         print("Input:", sentenes)
         print("Prediction →→", model.predict(sentenes))
+        print("\n")
 
 def main():
     parser = argparse.ArgumentParser()
